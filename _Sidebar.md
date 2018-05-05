@@ -1,2 +1,2 @@
-# Documentation
-- [Attributes](/wiki/Attributes)
+### Documentation
+- [Attributes](Attributes)
