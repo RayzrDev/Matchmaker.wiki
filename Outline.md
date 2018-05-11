@@ -12,7 +12,7 @@ aspects of the game. Let's have a look at a few examples:
 To augment and alter the gameplay, you need to have many smaller pieces of logic. They are
 often quite similar between games though and can therefore profit from an abstraction.
 In this library they are extracted into *Mechanics*. An example for a mechanic could be
-`OneShowKill` for One in the chamber, a `GameModeMechanic` that sets the gamemode, an
+`OneShotKill` for One in the chamber, a `GameModeMechanic` that sets the gamemode, an
 `ArrowTrail` that just traces arrows and so on.
 
 ### End criteria
