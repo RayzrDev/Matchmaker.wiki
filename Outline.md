@@ -15,6 +15,8 @@ In this library they are extracted into *Mechanics*. An example for a mechanic c
 `OneShotKill` for One in the chamber, a `GameModeMechanic` that sets the gamemode, an
 `ArrowTrail` that just traces arrows and so on.
 
+Mechanics also support having predicates that enable or disable them in specific cases. This is designed for situation such as purchaseable abilities, classes, etc. where the mechanic should only influence players who have a certain unlocked ability or have a certain class selected. 
+
 ### End criteria
 If you have States or Phases you logically need a way to switch between them. This is
 where *End criteria* come in. These pieces of logic define under which conditions a new
