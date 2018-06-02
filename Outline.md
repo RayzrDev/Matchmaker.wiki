@@ -84,6 +84,24 @@ This means that if you define an arena to have a given amount of attributes,
 the commands to initialize that arena will automatically be created and registered.
 Coupling the commands and attributes in this way allows each arena to have its own unique composition and makes it easily extensible.
 
+Arenas have a few attributes built in:
+1. `id` - The unqiue ID of the arena. See [Identifiers](#identifiers) for format.
+2. `name` - (Optional) A custom display name for the arena. This supports Minecraft formatting characters, multiple words, and does not need to be unique.
+3. `region` - The main arena region.
+4. `minPlayers` and `maxPlayers` - The minimum and maximum number of players that this arena supports. This is then used by the match to determine which arenas can be used for the number of players that are currently queued.
+5. `spawnLocations` - A list of [Spawn Points](#spawn-points) relative to the arena's origin.
+6. `lobby` - (Optional) The ID of the [lobby](#lobbies) template to use for this arena. If it is ommitted, then the default lobby for the minigame will be used. All hell will break loose if there is no default lobby for the minigame.
+7. `lobbyOffset` - The relativeoffset from the origin of the arena to the origin of the lobby. Used for placing the lobby.
+
+### Spawn Points
+A spawn point is a point in an arena relative to its origin where a player is teleported at the start of a match. Not only do spawn points have a relative location, they also have an optional `team` attribute which sets which team the point is for. The system then teleports a player to a spawn point based on their team.
+
+### Lobbies
+Lobbies are separate entities from their [arena](#arenas) counterparts, and they are where the player is teleported while the match is waiting for more players to join. The lobbies have attributes, just like arenas, and the defaults are these:
+1. `id` - The unqiue ID of the lobby. See [Identifiers](#identifiers) for format.
+2. `spawnLocation` - The location (relative to the origin) where players should be teleported to upon joining.
+3. `region` - The region that encapsulates the lobby.
+
 ### Data Attributes
 *Data Attributes* are little tidbits of information that make up the state of a player and the match.
 They are at their core *Observable values*,
