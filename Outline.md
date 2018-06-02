@@ -3,13 +3,33 @@
 ### States / Phases
 The game is separated into a series of States (or Phases) that control almost all
 aspects of the game.
-Let's have a look at a few examples:
+This consists of:
+* Registering *[Mechanics](#mechanics)*:
+  A phase can have some *[mechanics](#mechanics)* registered to it,
+  that it will execute
+* Registering *[End criteria](#end-criteria)*:
+  A phase can have *[End criteria](#end-criteria)* registered,
+  that control when the phases ends and the next one will be entered.
+
+
+The lifecycle of a phase consists mainly of two methods:
+* `setup` — called when the phase is being started,
+  i.e. it becomes active.
+  The game is now controlled by this phase and it registers all mechanics and end criteria.
+* `teardown` — called when the phase is being stopped.
+  The game is no longer controlled by this phase as another one will take control.
+  All mechanics and end criteria are now unregistered
+
+
+The match includes a convenience function that can register [End criteria](#end-criteria)
+and [Mechanics](#mechanics) that will be registered to every phase.
+
+Some examples include:
 
 * `Startup`: The players are being spawned, locked in place and a countdown starts
 * `Running`: The game is actively running
 * `Deathmatch`: The players are brought to a deathmatch to fight each other
 
-Each phase should be able to define custom setup and teardown code.
 
 ### Mechanics
 To augment and alter the gameplay, you need to have many smaller pieces of logic.
@@ -79,4 +99,3 @@ During a game arbitrary data should be able to be stored directly onto the playe
 to allow each mechanic and other components to easily store relevant state.
 
 Additionally player data should also consist of *[Data Attributes](#data-attributes)*.
-
