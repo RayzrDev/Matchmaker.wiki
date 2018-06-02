@@ -41,7 +41,7 @@ You should be able to add more than one trigger to a mechanic.
 If you have States or Phases you logically need a way to switch between them.
 This is where *End criteria* come in.
 
-You can just register a *[Trigger](#triggers)* to do this.
+End criteria have two properties: a [trigger](#triggers), and a phase to switch to. When the trigger activates, the match then switches to the phase with which the end criteria is associated. This allows complex phase systems such as looping phases, different modes based on number of points in a game, etc.
 
 ### Data providers
 As *[Mechanics](#mechanics)* and *[End criteria](#end-criteria)* both need to be aware of the game state,
