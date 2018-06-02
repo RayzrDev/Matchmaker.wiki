@@ -80,15 +80,3 @@ to allow each mechanic and other components to easily store relevant state.
 
 Additionally player data should also consist of *[Data Attributes](#data-attributes)*.
 
-
-## Todo
-* [ ] Player data
-
-* [ ] Matches. How do you create them? Select the arena? Start them? Their commands? Etc.
-
-* [ ] Arena creation (how do you store them?)
-
-* [ ] Arena restoration (how do you make sure it is intact again after a game?)
-
-* [ ] Pre- and Post-Game Lobby. Is that tied to an arena?
-  At this point you do not have enough knowledge to select the arena as the player count is not known.
