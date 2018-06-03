@@ -117,3 +117,6 @@ During a game arbitrary data should be able to be stored directly onto the playe
 to allow each mechanic and other components to easily store relevant state.
 
 Additionally player data should also consist of *[Data Attributes](#data-attributes)*.
+
+### Identifiers
+An identifier is a single-word context-unique string, which is human-readable and chosen by the end user. This is used by [arenas](#arenas) and [lobbies](#lobbies), for example.
