@@ -120,3 +120,8 @@ Additionally player data should also consist of *[Data Attributes](#data-attribu
 
 ### Identifiers
 An identifier is a single-word context-unique string, which is human-readable and chosen by the end user. This is used by [arenas](#arenas) and [lobbies](#lobbies), for example.
+
+### Scoreboards
+Scoresboards are used by minigames to display information pertaining to a match. They would be managed by the match, and there would be certain properties that could be added by the match which would persist through all matches. But then, if a certain phase needed to display an extra bit of information, it could just tell the match to append that property & label.
+
+Scoreboards take advantage of the observable nature of [Data Attributes](#data-attributes) to automatically update when the values of the properties to which they are attached update.
