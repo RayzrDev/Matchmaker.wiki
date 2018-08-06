@@ -2,8 +2,7 @@
 
 ### States / Phases
 The game is separated into a series of States (or Phases) that control almost all
-aspects of the game.
-This consists of:
+aspects of the game.  This consists of:
 * Registering *[Mechanics](#mechanics)*:
   A phase can have some *[mechanics](#mechanics)* registered to it,
   that it will execute
@@ -37,8 +36,7 @@ They are often quite similar between games though and can therefore profit from 
 In this library they are extracted into *Mechanics*.
 An example for a mechanic could be `OneShotKill` for One in the chamber,
 a `GameModeMechanic` that sets the gamemode,
-an `ArrowTrail` that just traces arrows and so on.
-
+an `ArrowTrail` that just traces arrows and so on.  
 To facilitate the introduction of `Classes` (RPG-style) each mechanic can optionally take
 a predicate that states whether a player can use it.
 If the player can not use the mechanic, it will just disable itself for the player.
@@ -96,6 +94,8 @@ Arenas have a few attributes built in:
 ### Spawn Points
 A spawn point is a point in an arena relative to its origin where a player is teleported at the start of a match. Not only do spawn points have a relative location, they also have an optional `team` attribute which sets which team the point is for. The system then teleports a player to a spawn point based on their team.
 
+Teleporting players to spawnpoints is all handled by a premade mechanic which determines where to route each player via a Spawn Strategy in the form of `(List<GamePlayer>, List<Spawn>) -> Map<GamePlayer, Spawn>`. This allows for easy custom spawn strategies. Premade strategies will include FFA and TEAMS.
+
 ### Lobbies
 Lobbies are separate entities from their [arena](#arenas) counterparts, and they are where the player is teleported while the match is waiting for more players to join. The lobbies have attributes, just like arenas, and the defaults are these:
 1. `id` - The unqiue ID of the lobby. See [Identifiers](#identifiers) for format.
@@ -125,3 +125,24 @@ An identifier is a single-word context-unique string, which is human-readable an
 Scoresboards are used by minigames to display information pertaining to a match. They would be managed by the match, and there would be certain properties that could be added by the match which would persist through all matches. But then, if a certain phase needed to display an extra bit of information, it could just tell the match to append that property & label.
 
 Scoreboards take advantage of the observable nature of [Data Attributes](#data-attributes) to automatically update when the values of the properties to which they are attached update.
+
+### Modes
+Modes determine the gameplay for a given match, allowing different flavors of gameplay such as Normal vs. Extreme, PvP vs. PvE, etc.
+
+1. Provides all the phases for a match, including end criteria and mechanics.
+2. Provides global (phase-agnostic) mechanics.
+3. Mode is determined by the Match.
+
+Methods:
+
+- `#getPhases()` - gets all the phases
+- `#getGlobalMechanics()` - gets all the global mechanics
+- `#getId()` - gets the ID/name of the mode
+
+### Teams
+Teams are pretty much self-explanatory. They allow for things like 2v2 modes of games, etc. Any kind of friendly-fire or anything like that would be handled by a premade mechanic.
+
+Teams have the following attributes by default:
+* `id` (String) - The ID of the team (e.g. `red`, `blue`, `green`, `humans`, `zombies`, etc.)
+* `membersTotal` (Int) - The # of players on this team
+* `membersAlive` (Int) - The # of currently alive players on this team
