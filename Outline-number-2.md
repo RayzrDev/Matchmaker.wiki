@@ -130,6 +130,14 @@ The mode is picked by the match, which means that you can create different flavo
 
 The mode also has an [identifier](#identifier) that is used to refer to it on user-facing commands.
 
+### Rough draft
+```java
+Mode mode = new Mode(identifier);
+mode.addPhase(<phase>);
+mode.setJoinablePredicate((player, match) -> false)
+```
+
+
 # Mechanics
 Mechanics form the core of a minigame, they are the objects that actually make something strange or crazy happen.  
 The idea of them stems from the observation, that many smaller pieces of logic stay consistent throughout different games:  
