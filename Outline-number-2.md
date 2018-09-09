@@ -229,3 +229,20 @@ Player player = context.shiftPlayer();
 If something goes wrong, either let it crash or throw a custom exception.
 This allows each of the context methods to only return something if they succeed.
 In case of an error, the code calling your method will catch the exception, map it to an error message and display it to the user in a controlled fashion.
+
+
+
+# Joining
+A [Match](#match) will be created at runtime, if a player wants to join a specific [Match mode](#match-mode) and no existing match for that mode is running.
+
+Furthermore the match will pick its own arena, based on the amount of players it should house.
+
+## Match Mode
+A *Match mode* is a combination of a [Mode](#mode) and the maximum amount of players.
+It is used to identify a type of game (like "survival games in a round of five") and will be used to find an existing match and, if none exist, what type of match to create.
+In order to find a free map it goes through the list of running matches for this mode and checks their `joinable` predicate.
+
+Match modes will be set up by the server owner via set of commands and then be referred to by players via their unique [Identifier](#Identifier).
+An example dummy command could look like:
+* `/newMatch <match identifier> <mode identifier> <max players>`
+* `/joinMatch <match identifier>`
