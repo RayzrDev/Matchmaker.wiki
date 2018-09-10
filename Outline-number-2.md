@@ -92,7 +92,7 @@ TODO: Let the match do this?
 ## Ending
 The game ends when all players leave, the server is stopped or a phase has normally terminated the game (likely because some somebody won the game).
 
-## Mode
+## Current Mode
 A match picks and handles the current [Mode](#mode), which is essentially an abstraction for all mechanics and functions of the minigame.
 
 ## Player position
@@ -138,11 +138,15 @@ mode.setJoinablePredicate((player, match) -> false)
 ```
 
 
+
 # Mechanics
 Mechanics form the core of a minigame, they are the objects that actually make something strange or crazy happen.  
 The idea of them stems from the observation, that many smaller pieces of logic stay consistent throughout different games:  
 Double jumping or flying, dieing in one hit or having exceptionally many lives, respawning before you die and other, well, *mechanics* are very common.  
 In order to not be forced to repeat all of that and maybe write long and complex listeners and event handlers, each of those fundamental parts can be encapsulated as a mechanic.
+
+Mechanics take information and triggers they need as constructor parameters and can therefore limit what kind of triggers they accept.
+A mechanic that needs to cancel a projectile launch event will only take `Trigger<? extends ProjectileLaunchEvent>`, for example.
 
 ## Predicate
 As an additional help, each mechanic takes a predicate that decides whether it should affect a certain player.
@@ -159,10 +163,16 @@ How do they decide when to act and modify things?
 The answer is a *Trigger*.
 Triggers are essentially just event listeners or repeatedly invoked runnables ("Tickers") which execute the mechanic when something happens in the world or on a repeated schedule, but they could be anything.
 Another thing they can subscribe to are *[attribute](#data-attributes) changes*.
+Often you do not *just* need to know something fired, but you will actually need to get some data out of it.
+An example for this could be a mechanic that needs to cancel an event to make its custom vbehaviour work.
+To allow this, triggers are generic and produce a value: `Trigger<T>`.
+The result is then passed to the mechanic or whatever else they triggered.
 
 More than one Trigger can be added to a mechanic to allow it to be triggered by multiple things.
+This is handled by the mechanic's *constructor*, which just can just take multiple triggers.
 You could do it in one, but focusing each trigger on one thing helps keep the triggers small and the code more readable.
-
+In addition to that you can compose triggers, if the value they produce is compatible.
+This means that you could compose a `Trigger<PlayerEvent>` and another `Trigger<PlayerEvent>` and maybe even `Trigger<PlayerMoveEvent>` to a single one, just by using `and` or `or` logical operations.
 
 
 # Phases
@@ -176,7 +186,7 @@ Each of these phases may require a completely changed gameplay and therefore a d
 You could use the predicate mechanism to solve this, but it would get quite unwieldy.
 To combat this issue the concept of *Phases* was introduced.
 Each phase contains its own [Triggers](#trigger) and [Mechanics](#mechanics), as well as something that can make them transition between each other:
-An [End criteria](#end-criteria).
+One or more [End criteria](#end-criteria).
 
 ## Lifecycle
 Phases will have two basic lifecycle calls:
@@ -248,9 +258,14 @@ Furthermore the match will pick its own arena, based on the amount of players it
 ## Match Mode
 A *Match mode* is a combination of a [Mode](#mode) and the maximum amount of players.
 It is used to identify a type of game (like "survival games in a round of five") and will be used to find an existing match and, if none exist, what type of match to create.
-In order to find a free map it goes through the list of running matches for this mode and checks their `joinable` predicate.
+In order to find a free match it goes through the list of running matches for this mode and checks their `joinable` predicate.
 
 Match modes will be set up by the server owner via set of commands and then be referred to by players via their unique [Identifier](#Identifier).
 An example dummy command could look like:
 * `/newMatch <match identifier> <mode identifier> <max players>`
 * `/joinMatch <match identifier>`
+
+
+# TODO
+[End Critieria](#end-criteria):
+If this is only a Trigger, where do you store the phase to switch to? Just `phase.addEndCriteria(trigger, nextPhase)`?
