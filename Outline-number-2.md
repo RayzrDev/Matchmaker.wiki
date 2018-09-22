@@ -50,12 +50,28 @@ In order to create an arena you need to define different properties:
 As you can see, there are quite a few things that make up an arena — and the list isn't even complete:
 Each minigame might need *additional* data to function correctly.
 We have already discussed how this data will be stored ([Data attributes](#data-attributes)), but how do you create the commands you need to create an arena?  
-The answer we chose is to introduce another type of attributes. These attributes can be queried like normal data attributes (and are likely stored as such on the finished arena, albeit with a class name pointing to them), but they also provide a method to get a [Command node](#command-node).
-This command node takes care of providing something the user can invoke to set the attribute.
-It will also parse and validate the input, so you can catch errors at arena creation time.
+The answer we chose is to introduce another type of attributes. These attributes can be queried like normal data attributes (and are likely stored as such on the finished arena, albeit with a class name pointing to them), but they also provide an [Input supplier](#input-supplier).
+This supplier takes care of allowing the user to set set the attribute.
+It is invoked via a generic `/arena set <attribute name>` command, which fetches the value from the supplier and applies it to the arena.
+Arenas that are not yet completely build, i.e. have attributes missing, will not be usable for anything besides completing them.
 
-This structure allows any minigame to provide an unique and custom blueprint, made up by the attributes, for their arenas.
+
+This structure allows any minigame to provide a unique and custom blueprint, made up by the attributes, for their arenas.
 The creation command will respect that blueprint and dynamically adjust the question or commands it requires and prompts the user for, to fully initialize each provided arena.
+
+#### Input supplier
+
+An *input supplier* is a very vague concept.
+It is an object that fetches some value (probably typed via generics) and returns it either via a CompletableFuture or a callback to the caller.
+This allows for a generic "attribute set" command, which does roughly the following:
+```java
+attribute.getInputSupplier().fetchInput(player, value -> arena.setAttribute(attribute, value))
+```
+(or an equivalent solution using CompletableFutures).
+
+How it does this is up to the object, though an easy solution to listen to events or chat input once should be explored, so that composing the result in a fluid and easy way becomes possible.
+Maybe `CompletableFuture<EventClass> EventUtils.listenOnce(EventClass)` or similiar functions could fulfill that requirement.
+
 
 ### Lobby
 The lobby functions basically in the same way and will have:
@@ -81,7 +97,7 @@ The match also provides commands to:
 * Stop the match
 
 As each minigame differs in *when* a player can join, the match will hold a `joinable` predicate, that will decide whether a player can join or is rejected.
-The default predicate just checks the player count and whether the game is in the `Lobby` phase.
+This predicate is provided by the [Mode](#mode).
 
 ## Lobby phase
 The actual time spent in the lobby is a normal [Phase](#phase).
@@ -209,6 +225,10 @@ As that target can be anything, complex transitions and loops are possible and b
 The conditional phase conditions could just initiate a death match when only a few players are left, but if a certain point threshold is reached death match will be run earlier.
 Or you change the entire next type of the game (as a phase controls most of that) depending on some condition, e.g. move to a bow minigame when most kills were done with a bow.
 
+They could be added like so:
+```java
+phase.addEndCriteria(new EndCriteria(Trigger, NewPhase));
+```
 
 
 # Scoreboards
