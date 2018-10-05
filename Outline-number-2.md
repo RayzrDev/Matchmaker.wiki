@@ -10,6 +10,13 @@ The game and player state will be mostly made up out of these observable attribu
 The listeners are not serialized, but the wrapped values are.
 This allows you to store these attributes via the actual storage system.
 
+## Observables
+*Observables* are a helpful little wrapper around properties that allows you to observe when changes are made. This allows for Reactive programming, and decoupling of the model from the view.
+
+1. Observables of Observables bind the child Observable to the parent Observable so that chained Observables propogate their changes upwards.
+2. Observable implementations of Collections wrap around Lists, Maps, etc, causing updates whenever values are removed or added as well as when nested Observables in the collection update.
+3. Observable collections also have custom Observable properties such as `size`
+4. Observable collections provide `.filter` and `.map` methods, which create a new Observable collection that wraps around the original, filtering and mapping the updates accordingly. Filtering and mapping operations wrap rather than mutate the original Observable collection, resulting in an Observable collection **View**, which mirrors the original and then adds some processing layers on top.
 
 ## Storage system
 The storage system will be a simple YAML/JSON flatfile system.
